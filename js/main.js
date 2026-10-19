@@ -1,5 +1,51 @@
-// Mobile navigation toggle
-const hamburger = document.querySelector('.hamburger');
+// Scroll progress bar
+const progressBar = document.createElement('div');
+progressBar.className = 'scroll-progress';
+document.body.prepend(progressBar);
+
+window.addEventListener('scroll', () => {
+    const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrolled = (winScroll / height) * 100;
+    progressBar.style.width = scrolled + '%';
+});
+
+// Back to top button
+const backToTop = document.createElement('button');
+backToTop.className = 'back-to-top';
+backToTop.innerHTML = '↑';
+backToTop.setAttribute('aria-label', 'Back to top');
+document.body.appendChild(backToTop);
+
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 500) {
+        backToTop.classList.add('visible');
+    } else {
+        backToTop.classList.remove('visible');
+    }
+});
+
+backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// Toast notification helper
+function showToast(message, type = 'success') {
+    const existingToast = document.querySelector('.toast');
+    if (existingToast) existingToast.remove();
+
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.textContent = message;
+    document.body.appendChild(toast);
+
+    setTimeout(() => toast.classList.add('visible'), 10);
+
+    setTimeout(() => {
+        toast.classList.remove('visible');
+        setTimeout(() => toast.remove(), 400);
+    }, 4000);
+}
 const navLinks = document.querySelector('.nav-links');
 const navItems = document.querySelectorAll('.nav-links li a');
 
@@ -93,16 +139,14 @@ if (contactForm) {
         })
         .then(response => {
             if (response.ok) {
-                document.getElementById('form-success').style.display = 'block';
-                document.getElementById('form-error').style.display = 'none';
+                showToast('Thank you! Your message has been sent. We will get back to you shortly.', 'success');
                 this.reset();
             } else {
                 throw new Error('Submission failed');
             }
         })
         .catch(error => {
-            document.getElementById('form-error').style.display = 'block';
-            document.getElementById('form-success').style.display = 'none';
+            showToast('Something went wrong. Please try again or contact us directly.', 'error');
         })
         .finally(() => {
             btn.textContent = originalText;
@@ -131,16 +175,14 @@ if (quoteForm) {
         })
         .then(response => {
             if (response.ok) {
-                document.getElementById('quote-success').style.display = 'block';
-                document.getElementById('quote-error').style.display = 'none';
+                showToast('Thank you! Your quote request has been submitted. We will respond within 24-48 hours.', 'success');
                 this.reset();
             } else {
                 throw new Error('Submission failed');
             }
         })
         .catch(error => {
-            document.getElementById('quote-error').style.display = 'block';
-            document.getElementById('quote-success').style.display = 'none';
+            showToast('Something went wrong. Please try again or contact us directly.', 'error');
         })
         .finally(() => {
             btn.textContent = originalText;
