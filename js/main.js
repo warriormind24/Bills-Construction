@@ -48,11 +48,14 @@ function showToast(message, type = 'success') {
 }
 const navLinks = document.querySelector('.nav-links');
 const navItems = document.querySelectorAll('.nav-links li a');
+const hamburger = document.querySelector('.hamburger');
 
-hamburger.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-    hamburger.classList.toggle('active');
-});
+if (hamburger) {
+    hamburger.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+        hamburger.classList.toggle('active');
+    });
+}
 
 // Close mobile menu when clicking a link
 navItems.forEach(item => {
@@ -190,3 +193,17 @@ if (quoteForm) {
         });
     });
 }
+
+document.querySelectorAll('.image-slider-container').forEach(container => {
+    const slider = container.querySelector('.image-slider');
+    const previous = container.querySelector('.slider-btn.prev');
+    const next = container.querySelector('.slider-btn.next');
+
+    function slide(direction) {
+        const distance = slider.clientWidth;
+        slider.scrollBy({ left: direction * distance, behavior: 'smooth' });
+    }
+
+    if (previous) previous.addEventListener('click', () => slide(-1));
+    if (next) next.addEventListener('click', () => slide(1));
+});
