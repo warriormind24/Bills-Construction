@@ -34,10 +34,11 @@
         </div>
     </nav>
 
-    <header class="hero hero-inner reveal">
+    <header class="hero hero-inner contact-hero quote-hero reveal">
         <div class="hero-content">
+            <p class="about-eyebrow">START A PROJECT</p>
             <h1>Request a Quote</h1>
-            <p>Get a free, no-obligation quote for your logistics, accommodation, or construction project.</p>
+            <p>Tell us what you’re planning and we’ll help you take the next step with a clear, no-obligation quote.</p>
         </div>
     </header>
 
@@ -45,22 +46,24 @@
         <div class="container">
             <div class="quote-wrapper reveal">
                 <div class="quote-form-container reveal">
-                    <h2>Request Your Free Quote</h2>
-                    <p>Please provide details about your project so we can prepare an accurate quote for you.</p>
+                    <p class="quote-eyebrow">PROJECT DETAILS</p>
+                    <h2>Tell us about your project</h2>
+                    <p class="quote-form-intro">Share a few details so our team can understand your requirements and prepare an accurate response.</p>
+                    <p class="quote-form-note"><span aria-hidden="true">*</span> Required fields</p>
                     
-                    <form id="quote-form">
+                    <form id="quote-form" class="quote-form-grid">
                         <div class="form-group">
-                            <label for="full-name">Full Name</label>
+                            <label for="full-name">Full Name <span class="required-mark" aria-hidden="true">*</span></label>
                             <input type="text" id="full-name" name="full-name" placeholder="John Doe" required>
                         </div>
                         
                         <div class="form-group">
-                            <label for="email">Email Address</label>
+                            <label for="email">Email Address <span class="required-mark" aria-hidden="true">*</span></label>
                             <input type="email" id="email" name="email" placeholder="john@example.com" required>
                         </div>
                         
                         <div class="form-group">
-                            <label for="phone">Phone Number</label>
+                            <label for="phone">Phone Number <span class="required-mark" aria-hidden="true">*</span></label>
                             <input type="tel" id="phone" name="phone" placeholder="+260 000 000 000" required>
                         </div>
                         
@@ -70,7 +73,7 @@
                         </div>
                         
                         <div class="form-group">
-                            <label for="service-type">Service Type</label>
+                            <label for="service-type">Service Type <span class="required-mark" aria-hidden="true">*</span></label>
                             <select id="service-type" name="service-type" required>
                                 <option value="">Select a service</option>
                                 <option value="logistics">Logistics Services</option>
@@ -110,17 +113,17 @@
                             </select>
                         </div>
                         
-                        <div class="form-group">
-                            <label for="project-details">Project Details / Requirements</label>
+                        <div class="form-group quote-form-full">
+                            <label for="project-details">Project Details / Requirements <span class="required-mark" aria-hidden="true">*</span></label>
                             <textarea id="project-details" name="project-details" rows="6" placeholder="Please describe your project requirements, scope, timeline, and any specific needs..." required></textarea>
                         </div>
                         
-                        <div class="form-group checkbox-group">
+                        <div class="form-group checkbox-group quote-form-full">
                             <input type="checkbox" id="terms" name="terms" required>
-                            <label for="terms">I agree to the terms and conditions and consent to Bills Construction contacting me regarding my quote request.</label>
+                            <label for="terms">I agree to the terms and conditions and consent to Bills Construction contacting me regarding my quote request. <span class="required-mark" aria-hidden="true">*</span></label>
                         </div>
                         
-                        <button type="submit" class="btn btn-primary btn-block">Submit Quote Request</button>
+                        <button type="submit" class="btn btn-primary btn-block quote-form-full">Submit Quote Request</button>
                     </form>
                     
                     <div id="quote-success" class="form-message" style="display:none;">
@@ -136,28 +139,35 @@
                 </div>
                 
                 <div class="quote-info reveal">
+                    <div class="quote-info-heading">
+                        <p class="quote-eyebrow">WHAT TO EXPECT</p>
+                        <h2>A straightforward process.</h2>
+                        <p>We’ll review your request and contact you within 24-48 hours to discuss next steps.</p>
+                    </div>
                     <div class="info-card">
                         <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 12c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0-8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 15a4 4 0 01-4 4H7l-4 3V7a4 4 0 014-4h10a4 4 0 014 4v8z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5"></path>
                         </svg>
-                        <h3>Free Consultation</h3>
-                        <p>Get expert advice on your project requirements with no obligation.</p>
+                        <h3>Project consultation</h3>
+                        <p>Discuss your requirements with our team, without obligation.</p>
                     </div>
                     
                     <div class="info-card">
                         <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v14z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l2.5 2.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                         </svg>
-                        <h3>Quick Response</h3>
-                        <p>We typically respond to quote requests within 24-48 hours.</p>
+                        <h3>Timely follow-up</h3>
+                        <p>Expect to hear from us within 24-48 hours.</p>
                     </div>
                     
                     <div class="info-card">
                         <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 22c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3 5 6v5c0 4.5 2.9 8.3 7 10 4.1-1.7 7-5.5 7-10V6l-7-3z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"></path>
                         </svg>
-                        <h3>Transparent Pricing</h3>
-                        <p>Clear, detailed quotes with no hidden charges.</p>
+                        <h3>Clear pricing</h3>
+                        <p>Receive a clear, detailed quote based on your project needs.</p>
                     </div>
                 </div>
             </div>
