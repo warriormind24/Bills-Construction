@@ -95,46 +95,41 @@
             </div>
 
             <div class="org-chart" role="list" aria-label="Bills Construction company structure">
-                <article class="org-node org-node-board" role="listitem">
-                    <span class="org-level">Leadership</span>
+                <article class="org-board org-board-node" role="listitem">
+                    <span class="org-avatar org-avatar-red" aria-hidden="true"></span>
                     <h3>Board of Directors</h3>
-                    <p>Provides strategic direction, governance, and oversight for the company.</p>
+                    <p>Provides strategic direction, governance, and oversight.</p>
                 </article>
 
-                <div class="org-level-line" aria-hidden="true"></div>
+                <div class="org-board-connector" aria-hidden="true"></div>
 
-                <div class="org-management-row" role="list">
-                    <article class="org-node" role="listitem">
-                        <span class="org-level">Management</span>
-                        <h3>Contracts Manager</h3>
-                        <p>Manages contracts, project planning, client coordination, and contract compliance.</p>
-                    </article>
-                    <article class="org-node" role="listitem">
-                        <span class="org-level">Management</span>
-                        <h3>Operations Manager</h3>
-                        <p>Coordinates project execution, resources, schedules, and day-to-day operations.</p>
-                    </article>
-                    <article class="org-node" role="listitem">
-                        <span class="org-level">Management</span>
-                        <h3>Administration &amp; Finance Manager</h3>
+                <div class="org-branches" role="list">
+                    <article class="org-branch org-admin" role="listitem">
+                        <span class="org-avatar org-avatar-orange" aria-hidden="true"></span>
+                        <h3>Administration &amp;<br>Finance Manager</h3>
                         <p>Oversees administration, financial records, reporting, and office support.</p>
+                    </article>
+                    <article class="org-branch org-contracts" role="listitem">
+                        <span class="org-avatar org-avatar-cyan" aria-hidden="true"></span>
+                        <h3>Contracts Manager</h3>
+                        <p>Manages contracts, project planning, client coordination, and compliance.</p>
+                    </article>
+                    <article class="org-branch org-operations" role="listitem">
+                        <span class="org-avatar org-avatar-blue" aria-hidden="true"></span>
+                        <h3>Operations Manager</h3>
+                        <p>Coordinates project execution, resources, schedules, and operations.</p>
+                    </article>
+                    <article class="org-branch org-supervisors" role="listitem">
+                        <span class="org-avatar org-avatar-purple" aria-hidden="true"></span>
+                        <h3>Site Supervisors</h3>
+                        <p>Lead daily site activity, quality control, safety, and productivity.</p>
                     </article>
                 </div>
 
-                <div class="org-level-line" aria-hidden="true"></div>
-
-                <article class="org-node org-node-supervisors" role="listitem">
-                    <span class="org-level">Site Leadership</span>
-                    <h3>Site Supervisors</h3>
-                    <p>Lead daily site activity, supervise work quality, and promote safety and productivity.</p>
-                </article>
-
-                <div class="org-level-line" aria-hidden="true"></div>
-
-                <article class="org-node org-node-operatives" role="listitem">
-                    <span class="org-level">Delivery Team</span>
+                <article class="org-branch org-operatives" role="listitem">
+                    <span class="org-avatar org-avatar-grey" aria-hidden="true"></span>
                     <h3>Site Operatives</h3>
-                    <p>Carry out construction tasks and support the delivery of each project on site.</p>
+                    <p>Carry out construction tasks and support project delivery on site.</p>
                 </article>
             </div>
         </div>

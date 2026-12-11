@@ -1350,89 +1350,129 @@ img {
     width: 100%;
 }
 
-.org-node {
-    width: 100%;
-    min-height: 175px;
-    padding: 1.5rem;
-    border: 1px solid var(--border);
-    border-top: 4px solid var(--secondary);
-    border-radius: 10px;
-    background: #ffffff;
-    box-shadow: var(--shadow);
+.org-board {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 260px;
     text-align: center;
 }
 
-.org-node-board,
-.org-node-supervisors,
-.org-node-operatives {
-    max-width: 360px;
-}
-
-.org-node-board {
-    background: #252525;
-    border-color: #252525;
-    border-top-color: var(--accent);
-}
-
-.org-node-supervisors {
-    border-top-color: #b6b1a8;
-}
-
-.org-node-operatives {
-    background: var(--bg-light);
-    border-top-color: var(--accent);
-}
-
-.org-level {
-    display: block;
-    margin-bottom: 0.55rem;
-    color: var(--secondary-dark);
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-}
-
-.org-node-board .org-level {
-    color: var(--accent);
-}
-
-.org-node h3 {
-    margin: 0 0 0.65rem;
-    color: var(--primary);
-    font-size: 1.05rem;
-    line-height: 1.35;
-}
-
-.org-node-board h3 {
-    color: #ffffff;
-}
-
-.org-node p {
-    margin: 0;
-    color: var(--text-muted);
-    font-size: 0.9rem;
-    line-height: 1.55;
-}
-
-.org-node-board p {
-    color: #d7d3cd;
-}
-
-.org-level-line {
-    width: 2px;
-    height: 28px;
-    flex: 0 0 28px;
-    background: var(--secondary);
-}
-
-.org-management-row {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem;
+.org-board-node h3,
+.org-branch h3 {
     width: 100%;
-    max-width: 920px;
+    margin: 0;
+    border: 3px solid;
+    background: #ffffff;
+    color: var(--primary);
+    font-size: 0.82rem;
+    line-height: 1.25;
+    text-transform: uppercase;
+    padding: 0.55rem 0.35rem;
+}
+
+.org-board-node h3 {
+    border-color: #e33d32;
+}
+
+.org-board-node p,
+.org-branch p {
+    width: 100%;
+    margin: 0.55rem 0 0;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    line-height: 1.45;
+}
+
+.org-avatar {
+    position: relative;
+    display: block;
+    width: 92px;
+    height: 92px;
+    margin-bottom: 0.7rem;
+    border: 7px solid #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px currentColor;
+}
+
+.org-avatar::after {
+    content: "";
+    position: absolute;
+    inset: -11px;
+    border: 3px solid currentColor;
+    border-left-color: transparent;
+    border-radius: 50%;
+}
+
+.org-avatar-red { color: #e33d32; background: #e33d32; }
+.org-avatar-orange { color: #ef7d17; background: #ef7d17; }
+.org-avatar-cyan { color: #28b5ce; background: #28b5ce; }
+.org-avatar-blue { color: #1f76bd; background: #1f76bd; }
+.org-avatar-purple { color: #7951aa; background: #7951aa; }
+.org-avatar-grey { color: #aeb8c7; background: #aeb8c7; }
+
+.org-board-connector {
+    width: 72%;
+    height: 46px;
+    border-top: 3px solid #555555;
+    border-left: 3px solid #555555;
+    border-right: 3px solid #555555;
+    margin-top: 12px;
+}
+
+.org-branches {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 980px;
+}
+
+.org-branch {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    text-align: center;
+}
+
+.org-branch::before {
+    content: "";
+    position: absolute;
+    top: -46px;
+    left: 50%;
+    width: 3px;
+    height: 46px;
+    background: #555555;
+    transform: translateX(-50%);
+}
+
+.org-admin h3 { border-color: #ef7d17; }
+.org-contracts h3 { border-color: #28b5ce; }
+.org-operations h3 { border-color: #1f76bd; }
+.org-supervisors h3 { border-color: #7951aa; }
+.org-operatives h3 { border-color: #aeb8c7; }
+
+.org-operatives {
+    width: 210px;
+    margin-top: 22px;
+}
+
+.org-operatives::before {
+    top: -25px;
+    height: 25px;
+}
+
+.org-operations::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -47px;
+    width: 3px;
+    height: 47px;
+    background: #555555;
+    transform: translateX(-50%);
 }
 
 .about-highlights {
@@ -3185,6 +3225,12 @@ img {
         grid-template-columns: 1fr;
     }
 
+    .org-branches {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 620px;
+        row-gap: 2.5rem;
+    }
+
     .location-layout {
         grid-template-columns: 1fr;
     }
@@ -3264,7 +3310,7 @@ img {
         grid-template-columns: 1fr;
     }
 
-    .org-management-row {
+    .org-branches {
         grid-template-columns: 1fr;
         max-width: 360px;
     }
